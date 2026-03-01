@@ -1,5 +1,5 @@
 # sentence-menu
-A command-line fuzzy menu keyed based on full sentences for commands to run.
+A command-line fuzzy command-menu keyed with full sentences which runs command.
 
 This is unreviewed AI-generated code. It will likely become more reviewed if anyone uses it.
 
@@ -10,6 +10,8 @@ I want to find snippets to do things based on what I have done before. I use the
 `navi` is a menuing system with fuzzy search and tags which focuses on commands to run, but focuses on cheat sheet files (supporting several). I dislike editing files and if I have to edit a file to add a command I often won't do it.
 
 `fzf` provides a fuzzy menu but is more a command line tool to build thigns than a complete solution.
+
+`rofi` is another fuzzy menuing system designed for gui environments. It can automatically search your path for commands. Most desktop environments, like KDE or Gnome, provide some sort of fuzzy search.
 
 I also sometimes use Obsidian to keep track of commands related to a topic. This can work well, but not for things I want to run quickly. I have a shortcut to popup Obsidian. You could use emacs org-mode for similar purposes.
 
