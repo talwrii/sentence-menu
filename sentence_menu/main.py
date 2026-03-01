@@ -77,23 +77,40 @@ def cmd_add():
 
 
 def cmd_edit():
+    import tempfile
+
     entries = load_entries()
     entry = fzf_select(entries)
     if not entry:
         return
 
-    print(f"Sentence: {entry['sentence']}")
-    new_sentence = input(f"New sentence [{entry['sentence']}]: ").strip()
-    if new_sentence:
-        entry["sentence"] = new_sentence
+    editor = os.environ.get("VISUAL") or os.environ.get("EDITOR", "vi")
 
-    print(f"Command: {entry['command']}")
-    new_command = input(f"New command [{entry['command']}]: ").strip()
-    if new_command:
-        entry["command"] = new_command
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".txt", delete=False) as f:
+        f.write(f"Sentence: {entry['sentence']}\n")
+        f.write(f"Command: {entry['command']}\n")
+        tmppath = f.name
 
-    save_entries(entries)
-    print("Updated.")
+    try:
+        subprocess.run([editor, tmppath])
+
+        with open(tmppath) as f:
+            lines = f.readlines()
+
+        for line in lines:
+            if line.startswith("Sentence:"):
+                new_sentence = line[len("Sentence:"):].strip()
+                if new_sentence:
+                    entry["sentence"] = new_sentence
+            elif line.startswith("Command:"):
+                new_command = line[len("Command:"):].strip()
+                if new_command:
+                    entry["command"] = new_command
+
+        save_entries(entries)
+        print("Updated.")
+    finally:
+        os.unlink(tmppath)
 
 
 def cmd_run():

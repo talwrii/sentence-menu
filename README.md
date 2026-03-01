@@ -1,6 +1,8 @@
 # sentence-menu
 A command-line fuzzy menu keyed based on full sentences for commands to run.
 
+This is unreviewed AI-generated code. It will likely become more reviewed if anyone uses it.
+
 ## Motivation
 I want to find snippets to do things based on what I have done before. I use the snippet framework I wrote, zshnip, but sometimes I want to be lazy and use full sentences.
 
